@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCA™ | Creative Agency</title>
+    <link rel="icon" type="image/jpeg" href="favicon.png?v=3">
+
+    <!-- Google Fonts: Poppins (UI/body) + Space Grotesk (display — closest free match to Agrandir, which has no free CDN license) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        display: ['Space Grotesk', 'Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        arca: {
+                            dark: '#161615',
+                            ink: '#0E0E0C',
+                            cream: '#E9E5D9',
+                            paper: '#F4F1E6',
+                            olive: '#7A8462',
+                            'olive-light': '#9AA37F',
+                            mustard: '#BFA85A',
+                            'mustard-dark': '#A68F49',
+                            brown: '#8B5A2B',
+                            'brown-light': '#A87A46'
+                        }
+                    },
+                    spacing: {
+                        '128': '32rem',
+                    },
+                    fontSize: {
+                        'huge': 'clamp(5rem, 18vw, 18rem)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root{
+            --dark:#161615; --cream:#E9E5D9; --olive:#7A8462; --mustard:#BFA85A; --brown:#8B5A2B; --paper:#F4F1E6;
+        }
+
+        @media (min-width: 768px) {
+            body { cursor: none; }
+            a, button, input, textarea, details, summary { cursor: none; }
+        }
+
+        body {
+            background-color: #161615;
+            color: #E9E5D9;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Paper grain texture — ties the whole "scrapbook" system together */
+        body::before{
+            content:"";
+            position: fixed; inset:0; z-index: 40; pointer-events:none;
+            opacity: 0.05; mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* Abstract Gradient Background */
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-color: #161615;
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(122, 132, 98, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(191, 168, 90, 0.2) 0%, transparent 50%);
+            filter: blur(40px); opacity: 0.8;
+        }
+
+        /* Continuous Scrolling Marquee */
+        .marquee-container { overflow: hidden; white-space: nowrap; width: 100%; }
+        .marquee-content { display: inline-flex; width: max-content; animation: marquee 30s linear infinite; }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Reveal Animation Classes */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Parallax & Float */
+        .float-anim { animation: float 8s ease-in-out infinite; }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .parallax { will-change: transform; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #161615; }
+        ::-webkit-scrollbar-thumb { background: #7A8462; border-radius: 4px; }
+
+        /* Form Input */
+        .input-line {
+            background: transparent; border: none; border-bottom: 1px solid #7A8462;
+            border-radius: 0; padding: 10px 0; color: #E9E5D9; transition: border-color 0.3s ease;
+        }
+        .input-line:focus { outline: none; border-bottom-color: #BFA85A; }
+
+        /* Accordion */
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        .accordion-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s ease-out; }
+        details[open] .accordion-content { grid-template-rows: 1fr; }
+        .accordion-inner { overflow: hidden; }
+
+        /* ===== Custom Cursor (with contextual text labels) ===== */
+        #custom-cursor {
+            position: fixed; top: 0; left: 0;
+            width: 12px; height: 12px;
+            background-color: #E9E5D9;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transform: translate(-50%, -50%);
+            transition: width 0.25s, height 0.25s, background-color 0.25s, border-radius 0.25s, padding 0.25s;
+            will-change: width, height, transform;
+            display:flex; align-items:center; justify-content:center;
+            font-family: 'Poppins', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space:nowrap;
+        }
+        #custom-cursor.hovered {
+            width: 44px; height: 44px;
+            background-color: #BFA85A;
+        }
+        #custom-cursor.labeled{
+            width: auto; height: auto; padding: 11px 18px; border-radius: 999px;
+            background-color: #BFA85A; color:#161615; mix-blend-mode: normal;
+            font-weight: 700;
+        }
+
+        /* Preloader */
+        #preloader { transition: opacity 0.8s ease-out, visibility 0.8s ease-out; }
+
+        /* ===== Eyebrow / spec-sheet label ===== */
+        .eyebrow{
+            font-family:'Space Grotesk', 'Poppins', sans-serif; font-weight:600; font-size:.75rem; letter-spacing:.2em; text-transform:uppercase;
+            display:inline-flex; align-items:center; gap:.5rem;
+        }
+        .eyebrow::before{ content:"✦"; font-size:.85em; }
+
+        /* ===== Polaroid / scrapbook portfolio cards ===== */
+        .polaroid{
+            background: var(--paper);
+            padding: 14px 14px 54px 14px;
+            box-shadow: 0 14px 30px -10px rgba(0,0,0,.45);
+            transition: transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s ease;
+            position: relative;
+        }
+        .polaroid.tilt-l{ transform: rotate(-3deg); }
+        .polaroid.tilt-r{ transform: rotate(2.5deg); }
+        .polaroid:hover{ transform: rotate(0deg) translateY(-6px) scale(1.015); box-shadow: 0 24px 40px -12px rgba(0,0,0,.5); }
+
+        .tape{
+            position:absolute; top:-14px; left:50%; transform: translateX(-50%) rotate(-4deg);
+            width: 84px; height: 26px;
+            background: rgba(233,229,217,.55);
+            border: 1px solid rgba(233,229,217,.7);
+            box-shadow: 0 4px 10px rgba(0,0,0,.25);
+        }
+
+        /* ===== Sticky-note FAQ ===== */
+        .sticky-note{ position:relative; }
+        .sticky-note::before{
+            content:""; position:absolute; top:-8px; left:22px; width:46px; height:16px;
+            background: rgba(191,168,90,.55); transform: rotate(-3deg);
+        }
+
+        /* ===== Torn / dashed divider ===== */
+        .dash-divider{ border-top: 2px dashed rgba(233,229,217,.25); }
+
+        /* Magnetic buttons get a slight lift */
+        .magnetic{ transition: transform .25s cubic-bezier(.16,1,.3,1); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .float-anim, .marquee-content { animation: none !important; }
+            .reveal { transition: none !important; }
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-arca-mustard selection:text-arca-dark relative">
+
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 z-[10000] bg-arca-dark flex flex-col justify-center items-center">
+        <div class="overflow-hidden">
+            <h1 class="text-4xl md:text-6xl font-black tracking-tighter text-arca-cream transform translate-y-full animate-[slideUp_0.8s_ease-out_forwards]">
+                ARCA<span class="text-arca-mustard">™</span>
+            </h1>
+        </div>
+        <div class="w-48 h-[2px] bg-white/10 mt-6 overflow-hidden rounded-full relative">
+            <div class="absolute top-0 left-0 h-full bg-arca-mustard animate-[loadingBar_1.5s_ease-in-out_forwards]"></div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor" class="hidden md:flex"></div>
+
+    <!-- Floating Social Media Sidebar -->
+    <div class="fixed right-0 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-6 bg-arca-dark px-3 py-6 rounded-l-3xl shadow-xl border border-arca-mustard/30 border-r-0 transform translate-x-full animate-[slideInRight_1s_ease-out_2s_forwards]">
+        <a href="https://wa.me/62895334842374" target="_blank" class="hover-target text-arca-cream hover:text-arca-mustard hover:scale-110 transition-all duration-300">
+            <i class="ph ph-whatsapp-logo text-3xl drop-shadow-md"></i>
+        </a>
+        <a href="https://instagram.com/aroundarca" target="_blank" class="hover-target text-arca-cream hover:text-arca-mustard hover:scale-110 transition-all duration-300">
+            <i class="ph ph-instagram-logo text-3xl drop-shadow-md"></i>
+        </a>
+        <a href="https://id.linkedin.com/company/arca-creative-agency" target="_blank" class="hover-target text-arca-cream hover:text-arca-mustard hover:scale-110 transition-all duration-300">
+            <i class="ph ph-linkedin-logo text-3xl drop-shadow-md"></i>
+        </a>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 px-6 py-6 transition-all duration-500 transform -translate-y-full animate-[slideDown_1s_ease-out_1.5s_forwards]" id="navbar">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#home" class="hover-target flex items-center gap-2.5 text-3xl font-black tracking-tighter text-arca-cream z-50">
+                <img src="arca-icon.png" alt="ARCA logo" class="h-8 w-auto">
+                ARCA<span class="text-arca-mustard">™</span>
+            </a>
+
+            <div class="hidden md:flex space-x-12 text-sm font-medium uppercase tracking-widest text-arca-cream mix-blend-difference">
+                <a href="#home" class="hover-target hover:text-arca-mustard transition-colors">Home</a>
+                <a href="#services" class="hover-target hover:text-arca-mustard transition-colors">Services</a>
+                <a href="#portfolio" class="hover-target hover:text-arca-mustard transition-colors">Portfolio</a>
+                <a href="#faq" class="hover-target hover:text-arca-mustard transition-colors">FAQ</a>
+            </div>
+
+            <div class="hidden md:block">
+                <a href="#contact" class="hover-target magnetic px-6 py-3 bg-arca-cream text-arca-dark rounded-full font-semibold flex items-center gap-2 hover:bg-arca-mustard hover:text-arca-dark transition-all">
+                    <div class="w-2 h-2 rounded-full bg-arca-dark"></div>
+                    Contact
+                </a>
+            </div>
+
+            <button class="hover-target md:hidden text-arca-cream z-50" id="mobile-menu-btn">
+                <i class="ph ph-list text-3xl"></i>
+            </button>
+        </div>
+
+        <div class="fixed inset-0 bg-arca-dark z-40 flex flex-col justify-center items-center opacity-0 pointer-events-none transition-opacity duration-300" id="mobile-menu">
+            <div class="flex flex-col space-y-8 text-center text-2xl uppercase font-bold tracking-widest">
+                <a href="#home" class="mobile-link text-arca-cream hover:text-arca-mustard">Home</a>
+                <a href="#services" class="mobile-link text-arca-cream hover:text-arca-mustard">Services</a>
+                <a href="#portfolio" class="mobile-link text-arca-cream hover:text-arca-mustard">Portfolio</a>
+                <a href="#faq" class="mobile-link text-arca-cream hover:text-arca-mustard">FAQ</a>
+                <a href="#contact" class="mobile-link text-arca-mustard mt-8">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="relative min-h-screen flex flex-col justify-center overflow-hidden px-6 lg:px-12 pb-24">
+        <div class="hero-bg parallax" data-speed="0.4"></div>
+
+        <!-- Middle Content Grid -->
+        <div class="flex flex-col lg:flex-row justify-between items-center max-w-7xl mx-auto w-full z-10 relative mb-16 md:mb-32 lg:mb-40 mt-20 md:mt-28">
+
+            <!-- Left Side: Intro -->
+            <div class="max-w-xl opacity-0 transform translate-y-10 animate-[fadeUp_1s_ease-out_1.8s_forwards]">
+                <span class="eyebrow text-arca-mustard mb-5">Creative Agency, Bandung</span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.1] mb-6">
+                    We would love to be <br/>
+                    <span class="font-display font-semibold text-arca-mustard">a part of your BRAND</span>
+                </h1>
+                <p class="text-arca-cream/70 text-base md:text-lg mb-8 leading-relaxed max-w-md">
+                    ARCA is a creative agency that turns brands into conversations. We create content that feels authentic, culturally relevant, and native to social media.
+                </p>
+
+                <!-- Trusted-by avatar stack: real social proof, not decoration -->
+                <div class="flex items-center gap-3 mb-10">
+                    <div class="flex -space-x-3">
+                        <img src="litmatch.png" class="w-10 h-10 rounded-full border-2 border-arca-dark bg-arca-cream object-contain p-1.5" alt="Litmatch">
+                        <img src="extrajoss.png" class="w-10 h-10 rounded-full border-2 border-arca-dark bg-arca-cream object-contain p-1.5" alt="Extra Joss">
+                        <img src="cimolbojotaa.png" class="w-10 h-10 rounded-full border-2 border-arca-dark bg-arca-cream object-contain p-1.5" alt="Cimol Bojot AA">
+                        <div class="w-10 h-10 rounded-full border-2 border-arca-dark bg-arca-mustard text-arca-dark flex items-center justify-center text-[11px] font-bold">30+</div>
+                    </div>
+                    <p class="text-xs text-arca-cream/50 font-semibold uppercase tracking-wider">Brands who trust us</p>
+                </div>
+
+                <a href="#contact" data-cursor="Let's talk" class="hover-target magnetic group inline-flex items-center gap-3 border-b border-arca-cream pb-2 text-sm font-bold uppercase tracking-wider hover:text-arca-mustard hover:border-arca-mustard transition-all">
+                    GET STARTED
+                    <i class="ph ph-arrow-up-right text-lg group-hover:rotate-45 transition-transform duration-300"></i>
+                </a>
+            </div>
+
+            <!-- Right Side: Services List -->
+            <div class="hidden lg:flex flex-col space-y-6 text-right text-xl font-light tracking-wide opacity-0 transform translate-y-10 animate-[fadeUp_1s_ease-out_2s_forwards] mt-16 lg:mt-0">
+                <a href="#services" class="hover-target group flex items-center justify-end gap-4 text-arca-cream/60 hover:text-arca-mustard transition-colors duration-300">
+                    <i class="ph ph-video-camera opacity-0 group-hover:opacity-100 transform -translate-x-4 group-hover:translate-x-0 transition-all duration-300 text-lg"></i>
+                    UGC Campaign
+                </a>
+                <a href="#services" class="hover-target group flex items-center justify-end gap-4 text-arca-cream/60 hover:text-arca-mustard transition-colors duration-300">
+                    <i class="ph ph-chat-circle-dots opacity-0 group-hover:opacity-100 transform -translate-x-4 group-hover:translate-x-0 transition-all duration-300 text-lg"></i>
+                    Social Media Management
+                </a>
+                <a href="#services" class="hover-target group flex items-center justify-end gap-4 text-arca-cream/60 hover:text-arca-mustard transition-colors duration-300">
+                    <i class="ph ph-confetti opacity-0 group-hover:opacity-100 transform -translate-x-4 group-hover:translate-x-0 transition-all duration-300 text-lg"></i>
+                    Brand Activation
+                </a>
+                <a href="#services" class="hover-target group flex items-center justify-end gap-4 text-arca-cream/60 hover:text-arca-mustard transition-colors duration-300">
+                    <i class="ph ph-users-three opacity-0 group-hover:opacity-100 transform -translate-x-4 group-hover:translate-x-0 transition-all duration-300 text-lg"></i>
+                    Talent Management
+                </a>
+            </div>
+        </div>
+
+        <!-- Big outlined ARCA wordmark -->
+        <div class="absolute bottom-0 left-0 w-full text-center z-0 flex justify-center opacity-0 animate-[fadeUp_1.5s_ease-out_2.2s_forwards] pointer-events-none translate-y-[10%] md:translate-y-[15%]">
+            <div class="parallax w-full" data-speed="-0.15">
+                <h2 class="text-[clamp(6rem,24vw,18rem)] font-black tracking-tighter leading-none m-0 p-0"
+                    style="-webkit-text-stroke: 1.5px rgba(233,229,217,0.5); color: transparent;">
+                    ARCA
+                </h2>
+            </div>
+        </div>
+    </section>
+
+   <!-- Brand Showcase Section -->
+    <section class="py-16 bg-arca-cream border-t border-b border-arca-dark/10 relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-full bg-arca-mustard/20 filter blur-[80px] pointer-events-none z-0"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 mb-10 text-center relative z-10 reveal">
+            <span class="text-xs font-bold uppercase tracking-widest text-arca-dark/60 drop-shadow-sm">Trusted by leading brands</span>
+        </div>
+
+        <div class="marquee-container relative z-10">
+            <div class="marquee-content items-center gap-16 md:gap-28 px-8">
+                <!-- SET 1 -->
+                <img src="extrajoss.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Extra Joss">
+                <img src="litmatch.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Litmatch">
+                <img src="prochiz.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Prochiz">
+                <img src="salsa.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Salsa">
+                <img src="smith.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Smith">
+                <img src="sangobion.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Sangobion">
+                <img src="cimolbojotaa.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Cimol Bojot AA">
+                <img src="pantene.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Pantene">
+                <img src="cacadbury.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Cadbury">
+                <img src="JNE.png" class="h-12 md:h-16 lg:h-20 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="JNE">
+                <img src="foom.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Foom">
+                <img src="scarlett.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Scarlett">
+                <img src="makarizo.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Makarizo">
+                <img src="metoo.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="MeToo">
+
+                <!-- SET 2 (duplicate for infinite scroll) -->
+                <img src="extrajoss.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Extra Joss">
+                <img src="litmatch.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Litmatch">
+                <img src="prochiz.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Prochiz">
+                <img src="salsa.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Salsa">
+                <img src="smith.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Smith">
+                <img src="sangobion.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Sangobion">
+                <img src="cimolbojotaa.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Cimol Bojot AA">
+                <img src="pantene.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Pantene">
+                <img src="cacadbury.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Cadbury">
+                <img src="JNE.png" class="h-12 md:h-16 lg:h-20 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="JNE">
+                <img src="foom.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Foom">
+                <img src="scarlett.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Scarlett">
+                <img src="makarizo.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="Makarizo">
+                <img src="metoo.png" class="h-16 md:h-20 lg:h-24 object-contain opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 hover-target" alt="MeToo">
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="py-20 md:py-32 bg-arca-dark text-arca-cream px-6 lg:px-12 relative overflow-hidden border-t border-arca-cream/10">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-arca-mustard/10 rounded-full filter blur-[130px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10 text-center">
+            <span class="reveal eyebrow text-arca-mustard block mb-6 justify-center">Our achievements</span>
+            <h2 class="reveal delay-100 font-display text-5xl md:text-huge font-bold tracking-tighter leading-none mb-4">750M+</h2>
+            <p class="reveal delay-200 text-lg md:text-2xl font-medium text-arca-cream/70 mb-16">Organic Views Generated for Our Partner Brands, Under a Year</p>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 border-t border-dashed border-arca-cream/15 pt-12">
+                <div class="reveal bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8 hover:bg-white/10 transition-all duration-500 hover:-translate-y-2 hover:rotate-1 group">
+                    <img src="cimolbojotaa.png" alt="Cimol Bojot AA" class="h-10 md:h-12 mx-auto mb-5 object-contain opacity-70 group-hover:opacity-100 transition-opacity">
+                    <p class="text-3xl md:text-4xl font-black text-arca-mustard">56.7M+</p>
+                    <p class="font-semibold text-[11px] uppercase tracking-widest text-arca-cream/50 mt-2">Cimol Bojot AA</p>
+                </div>
+
+                <div class="reveal delay-100 bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8 hover:bg-white/10 transition-all duration-500 hover:-translate-y-2 hover:-rotate-1 group">
+                    <img src="logo okky.png" alt="Okky Jelly Drink" class="h-10 md:h-12 mx-auto mb-5 object-contain opacity-70 group-hover:opacity-100 transition-opacity">
+                    <p class="text-3xl md:text-4xl font-black text-arca-mustard">49.2M+</p>
+                    <p class="font-semibold text-[11px] uppercase tracking-widest text-arca-cream/50 mt-2">Okky Jelly Drink</p>
+                </div>
+
+                <div class="reveal delay-200 bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8 hover:bg-white/10 transition-all duration-500 hover:-translate-y-2 hover:rotate-1 group">
+                    <img src="cacadbury.png" alt="Cadbury" class="h-10 md:h-12 mx-auto mb-5 object-contain opacity-70 group-hover:opacity-100 transition-opacity">
+                    <p class="text-3xl md:text-4xl font-black text-arca-mustard">35.8M+</p>
+                    <p class="font-semibold text-[11px] uppercase tracking-widest text-arca-cream/50 mt-2">Cadbury</p>
+                </div>
+
+                <div class="reveal delay-300 bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8 hover:bg-white/10 transition-all duration-500 hover:-translate-y-2 hover:-rotate-1 group">
+                    <img src="prochiz.png" alt="Prochiz Snack" class="h-10 md:h-12 mx-auto mb-5 object-contain opacity-70 group-hover:opacity-100 transition-opacity">
+                    <p class="text-3xl md:text-4xl font-black text-arca-mustard">30M+</p>
+                    <p class="font-semibold text-[11px] uppercase tracking-widest text-arca-cream/50 mt-2">Prochiz Snack</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-arca-dark text-arca-cream px-6 lg:px-12 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-arca-olive/20 rounded-full filter blur-[100px] pointer-events-none parallax float-anim" data-speed="-0.15"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                <div>
+                    <span class="eyebrow text-arca-mustard block mb-4">Services</span>
+                    <h2 class="text-4xl md:text-6xl font-bold leading-tight">What can we do<br/><span class="font-display font-semibold text-arca-mustard">for you?</span></h2>
+                </div>
+            </div>
+
+            <div class="border-t border-arca-cream/20 group/list">
+
+                <div class="py-12 border-b border-arca-cream/20 flex flex-col lg:flex-row gap-8 lg:gap-20 hover:bg-white/5 transition-all duration-500 group/item px-6 -mx-6 rounded-2xl reveal cursor-pointer hover:!opacity-100 group-hover/list:opacity-50">
+                    <div class="lg:w-1/3 flex items-start gap-4">
+                        <i class="ph ph-video-camera text-3xl text-arca-mustard mt-1 shrink-0"></i>
+                        <h3 class="text-3xl md:text-5xl font-bold group-hover/item:text-arca-mustard group-hover/item:translate-x-4 transition-all duration-500">
+                            UGC Campaign
+                        </h3>
+                    </div>
+                    <div class="lg:w-2/3 flex flex-col md:flex-row gap-8 items-center justify-between">
+                        <div class="flex-1 space-y-4 text-arca-cream/70 text-base leading-relaxed">
+                            <p>Authentic user-generated content designed to build trust, engagement, and conversions.</p>
+                        </div>
+                        <i class="ph ph-arrow-right text-4xl text-arca-mustard opacity-0 -translate-x-4 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all duration-500"></i>
+                    </div>
+                </div>
+
+                <div class="py-12 border-b border-arca-cream/20 flex flex-col lg:flex-row gap-8 lg:gap-20 hover:bg-white/5 transition-all duration-500 group/item px-6 -mx-6 rounded-2xl reveal cursor-pointer hover:!opacity-100 group-hover/list:opacity-50">
+                    <div class="lg:w-1/3 flex items-start gap-4">
+                        <i class="ph ph-chat-circle-dots text-3xl text-arca-mustard mt-1 shrink-0"></i>
+                        <h3 class="text-3xl md:text-5xl font-bold group-hover/item:text-arca-mustard group-hover/item:translate-x-4 transition-all duration-500">
+                            Social Media Management
+                        </h3>
+                    </div>
+                    <div class="lg:w-2/3 flex flex-col md:flex-row gap-8 items-center justify-between">
+                        <div class="flex-1 space-y-4 text-arca-cream/70 text-base leading-relaxed">
+                            <p>Managing content planning, publishing, community engagement, and monthly performance reporting across social media platforms.</p>
+                        </div>
+                        <i class="ph ph-arrow-right text-4xl text-arca-mustard opacity-0 -translate-x-4 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all duration-500"></i>
+                    </div>
+                </div>
+
+                <div class="py-12 border-b border-arca-cream/20 flex flex-col lg:flex-row gap-8 lg:gap-20 hover:bg-white/5 transition-all duration-500 group/item px-6 -mx-6 rounded-2xl reveal cursor-pointer hover:!opacity-100 group-hover/list:opacity-50">
+                    <div class="lg:w-1/3 flex items-start gap-4">
+                        <i class="ph ph-confetti text-3xl text-arca-mustard mt-1 shrink-0"></i>
+                        <h3 class="text-3xl md:text-5xl font-bold group-hover/item:text-arca-mustard group-hover/item:translate-x-4 transition-all duration-500">
+                            Brand Activation
+                        </h3>
+                    </div>
+                    <div class="lg:w-2/3 flex flex-col md:flex-row gap-8 items-center justify-between">
+                        <div class="flex-1 space-y-4 text-arca-cream/70 text-base leading-relaxed">
+                            <p>Bringing your brand to life through memorable interactions. We design immersive experiences that spark enthusiasm, build authentic connections, and leave a lasting emotional impact.</p>
+                        </div>
+                        <i class="ph ph-arrow-right text-4xl text-arca-mustard opacity-0 -translate-x-4 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all duration-500"></i>
+                    </div>
+                </div>
+
+                <div class="py-12 border-b border-arca-cream/20 flex flex-col lg:flex-row gap-8 lg:gap-20 hover:bg-white/5 transition-all duration-500 group/item px-6 -mx-6 rounded-2xl reveal cursor-pointer hover:!opacity-100 group-hover/list:opacity-50">
+                    <div class="lg:w-1/3 flex items-start gap-4">
+                        <i class="ph ph-users-three text-3xl text-arca-mustard mt-1 shrink-0"></i>
+                        <h3 class="text-3xl md:text-5xl font-bold group-hover/item:text-arca-mustard group-hover/item:translate-x-4 transition-all duration-500">
+                            Talent Management
+                        </h3>
+                    </div>
+                    <div class="lg:w-2/3 flex flex-col md:flex-row gap-8 items-center justify-between">
+                        <div class="flex-1 space-y-4 text-arca-cream/70 text-base leading-relaxed">
+                            <p>Connecting your brand with the right voices. We manage and collaborate with top-tier talents and creators to deliver authentic messages that resonate with your audience.</p>
+                        </div>
+                        <i class="ph ph-arrow-right text-4xl text-arca-mustard opacity-0 -translate-x-4 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all duration-500"></i>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 bg-[#E2DFD3] text-arca-dark px-6 lg:px-12 rounded-t-[3rem] md:rounded-t-[5rem] overflow-hidden -mt-10 relative z-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-24 reveal">
+                <div>
+                    <span class="eyebrow text-arca-olive block mb-4">Portfolio</span>
+                    <h2 class="text-arca-dark text-6xl md:text-8xl font-black mb-6 leading-[0.95]">
+                        750M+ <span class="font-display font-semibold">Organic Views</span>
+                    </h2>
+                </div>
+                <div class="space-y-4 text-arca-dark/70 text-lg">
+                    <p>At ARCA, we believe great brands are not remembered by how often they appear, but by how deeply they resonate. Our vision is to create ideas that become benchmarks, shape culture, and leave a legacy that inspires industries to think beyond the ordinary.</p>
+                    <p>ARCA exists to transform ambitious ideas into work that people remember, businesses value, and industries aspire to follow.</p>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid — scrapbook polaroids -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-16 gap-y-16 md:gap-y-24">
+               <a href="cimolbojot" data-cursor="View case" class="hover-target group cursor-pointer reveal block">
+                    <div class="polaroid tilt-l">
+                        <div class="tape"></div>
+                        <div class="overflow-hidden bg-arca-olive aspect-[4/3] relative">
+                            <img src="cimolbojotaa.png" alt="CIMOL BOJOT AA" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 text-xs font-bold uppercase tracking-wider">UGC Production</div>
+                            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
+                                <span class="bg-white text-arca-dark px-6 py-3 rounded-full font-bold uppercase tracking-widest flex items-center gap-2">View Case <i class="ph ph-arrow-up-right"></i></span>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-2xl font-semibold mt-5 mb-1 group-hover:text-arca-olive transition-colors">CIMOL BOJOT AA</h3>
+                        <p class="text-sm text-arca-dark/70">Delivered 56.7M total views across 50 videos — 278% of target.</p>
+                    </div>
+                </a>
+
+                <div data-cursor="View case" class="hover-target group cursor-pointer reveal delay-100 md:mt-16">
+                    <div class="polaroid tilt-r">
+                        <div class="tape"></div>
+                        <div class="overflow-hidden bg-arca-mustard aspect-[4/3] relative">
+                            <img src="logo okky.png" alt="Okky Jelly Drink" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 text-xs font-bold uppercase tracking-wider">UGC Production</div>
+                            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
+                                <span class="bg-white text-arca-dark px-6 py-3 rounded-full font-bold uppercase tracking-widest flex items-center gap-2">View Case <i class="ph ph-arrow-up-right"></i></span>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-2xl font-semibold mt-5 mb-1 group-hover:text-arca-mustard-dark transition-colors">Okky Jelly Drink</h3>
+                        <p class="text-sm text-arca-dark/70">Delivered 49.2M total views across 50 videos — 96.8% above target.</p>
+                    </div>
+                </div>
+
+                <div data-cursor="View case" class="hover-target group cursor-pointer reveal">
+                    <div class="polaroid tilt-r">
+                        <div class="tape"></div>
+                        <div class="overflow-hidden bg-arca-brown aspect-[4/3] relative">
+                            <img src="prochiz.png" alt="Prochiz" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 text-xs font-bold uppercase tracking-wider">UGC Production</div>
+                            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
+                                <span class="bg-white text-arca-dark px-6 py-3 rounded-full font-bold uppercase tracking-widest flex items-center gap-2">View Case <i class="ph ph-arrow-up-right"></i></span>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-2xl font-semibold mt-5 mb-1 group-hover:text-arca-brown transition-colors">Prochiz Snack</h3>
+                        <p class="text-sm text-arca-dark/70">Delivered 30M total views across 20 videos — 200% of target.</p>
+                    </div>
+                </div>
+
+                <div data-cursor="View case" class="hover-target group cursor-pointer reveal delay-100 md:mt-16">
+                    <div class="polaroid tilt-l">
+                        <div class="tape"></div>
+                        <div class="overflow-hidden bg-[#A3A698] aspect-[4/3] relative">
+                            <img src="cacadbury.png" alt="Cadbury" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 text-xs font-bold uppercase tracking-wider">UGC Production</div>
+                            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
+                                <span class="bg-white text-arca-dark px-6 py-3 rounded-full font-bold uppercase tracking-widest flex items-center gap-2">View Case <i class="ph ph-arrow-up-right"></i></span>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-2xl font-semibold mt-5 mb-1 group-hover:text-arca-olive transition-colors">Cadbury</h3>
+                        <p class="text-sm text-arca-dark/70">Delivered 35.8M total views across 50 videos — 2.3% above target.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 bg-arca-cream text-arca-dark px-6 lg:px-12 border-t border-arca-dark/10">
+        <div class="max-w-4xl mx-auto reveal">
+            <div class="text-center mb-16">
+                <span class="eyebrow text-arca-olive block mb-4 justify-center">FAQ</span>
+                <h2 class="text-4xl md:text-5xl font-bold">You ask, <span class="font-display font-semibold text-arca-olive">we answer</span></h2>
+            </div>
+
+            <div class="space-y-5">
+                <!-- FAQ Item 1 -->
+                <details class="sticky-note hover-target group bg-white/40 border border-arca-dark/10 rounded-xl px-5" open>
+                    <summary class="flex justify-between items-center font-bold list-none text-xl lg:text-2xl hover:text-arca-olive transition-colors py-5">
+                        <span>What makes your UGC content production stand out?</span>
+                        <span class="transition group-open:rotate-180 bg-arca-dark/5 p-2 rounded-full shrink-0 ml-4"><i class="ph ph-caret-down"></i></span>
+                    </summary>
+                    <div class="accordion-content">
+                        <div class="accordion-inner text-arca-dark/70 text-base leading-relaxed pt-2 pb-6">
+                            Consumers today crave authenticity. We specialize in producing native, relatable User-Generated Content that looks like a friend's recommendation rather than a traditional ad. We handle everything end-to-end: from strategic scripting and creator sourcing to shooting and editing for maximum engagement and conversion.
+                        </div>
+                    </div>
+                </details>
+
+                <!-- FAQ Item 2 -->
+                <details class="sticky-note hover-target group bg-white/40 border border-arca-dark/10 rounded-xl px-5">
+                    <summary class="flex justify-between items-center font-bold list-none text-xl lg:text-2xl hover:text-arca-olive transition-colors py-5">
+                        <span>Do you also manage the social media accounts where the UGC is posted?</span>
+                        <span class="transition group-open:rotate-180 bg-arca-dark/5 p-2 rounded-full shrink-0 ml-4"><i class="ph ph-caret-down"></i></span>
+                    </summary>
+                    <div class="accordion-content">
+                        <div class="accordion-inner text-arca-dark/70 text-base leading-relaxed pt-2 pb-6">
+                            Yes, we do! While high-performing UGC is our core strength, our Social Media Management team can seamlessly integrate this content into a strategic monthly calendar. We handle the scheduling, publishing, community engagement, and performance tracking to ensure your brand stays active and relevant.
+                        </div>
+                    </div>
+                </details>
+
+                <!-- FAQ Item 3 -->
+                <details class="sticky-note hover-target group bg-white/40 border border-arca-dark/10 rounded-xl px-5">
+                    <summary class="flex justify-between items-center font-bold list-none text-xl lg:text-2xl hover:text-arca-olive transition-colors py-5">
+                        <span>How do you find the right talents and creators for our brand?</span>
+                        <span class="transition group-open:rotate-180 bg-arca-dark/5 p-2 rounded-full shrink-0 ml-4"><i class="ph ph-caret-down"></i></span>
+                    </summary>
+                    <div class="accordion-content">
+                        <div class="accordion-inner text-arca-dark/70 text-base leading-relaxed pt-2 pb-6">
+                            Through our Talent Management division, we have direct access to a curated network of reliable and engaging creators. We don't just pick random influencers; we carefully match talents based on your brand's specific niche, aesthetic, and target audience to ensure the content feels 100% genuine and credible.
+                        </div>
+                    </div>
+                </details>
+
+                <!-- FAQ Item 4 -->
+                <details class="sticky-note hover-target group bg-white/40 border border-arca-dark/10 rounded-xl px-5">
+                    <summary class="flex justify-between items-center font-bold list-none text-xl lg:text-2xl hover:text-arca-olive transition-colors py-5">
+                        <span>Can UGC be integrated into offline Brand Activations?</span>
+                        <span class="transition group-open:rotate-180 bg-arca-dark/5 p-2 rounded-full shrink-0 ml-4"><i class="ph ph-caret-down"></i></span>
+                    </summary>
+                    <div class="accordion-content">
+                        <div class="accordion-inner text-arca-dark/70 text-base leading-relaxed pt-2 pb-6">
+                            Absolutely. We believe the best online content often comes from real-world experiences. We can design immersive offline activations and bring our creators to capture authentic on-the-ground interactions, effectively turning a local event into a viral digital campaign.
+                        </div>
+                    </div>
+                </details>
+
+                <!-- FAQ Item 5 -->
+                <details class="sticky-note hover-target group bg-white/40 border border-arca-dark/10 rounded-xl px-5">
+                    <summary class="flex justify-between items-center font-bold list-none text-xl lg:text-2xl hover:text-arca-olive transition-colors py-5">
+                        <span>How does a long-term partnership with your agency work?</span>
+                        <span class="transition group-open:rotate-180 bg-arca-dark/5 p-2 rounded-full shrink-0 ml-4"><i class="ph ph-caret-down"></i></span>
+                    </summary>
+                    <div class="accordion-content">
+                        <div class="accordion-inner text-arca-dark/70 text-base leading-relaxed pt-2 pb-6">
+                            We act as an extension of your internal marketing team. You will have a dedicated account manager, continuous strategic refinement, and a steady, monthly supply of fresh UGC tailored to your evolving business goals and the latest platform trends.
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-arca-dark text-arca-cream px-6 lg:px-12 relative overflow-hidden rounded-t-[3rem] md:rounded-t-[5rem] -mt-10 z-30">
+        <div class="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-arca-brown/10 rounded-full filter blur-[120px] pointer-events-none parallax float-anim" data-speed="0.15"></div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10">
+            <div class="reveal">
+                <span class="eyebrow text-arca-mustard block mb-4">Contact us</span>
+                <h2 class="text-5xl md:text-7xl font-black tracking-tighter mb-4">Let's get<br/><span class="font-display font-semibold text-arca-mustard">in touch</span></h2>
+
+                <div class="space-y-6 mt-6 text-lg">
+                    <div class="flex items-center gap-4 group">
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-arca-mustard group-hover:text-arca-dark transition-all duration-300">
+                            <i class="ph ph-envelope text-2xl"></i>
+                        </div>
+                        <a href="mailto:office@aroundarca.id" class="hover-target hover:text-arca-mustard transition-colors break-all">office@aroundarca.id</a>
+                    </div>
+                    <div class="flex items-center gap-4 group">
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-arca-mustard group-hover:text-arca-dark transition-all duration-300">
+                            <i class="ph ph-phone text-2xl"></i>
+                        </div>
+                        <p>+62895334842374</p>
+                    </div>
+                    <div class="flex items-center gap-4 group">
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-arca-mustard group-hover:text-arca-dark transition-all duration-300">
+                            <i class="ph ph-map-pin text-2xl"></i>
+                        </div>
+                        <p>Jl Biologi, No 19, Bandung</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact form styled as a postcard -->
+            <div class="bg-white/5 p-8 md:p-12 rounded-3xl border border-dashed border-white/25 reveal delay-200 shadow-2xl relative">
+                <form id="contactForm" class="space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <input type="text" id="senderName" placeholder="Your Name" class="input-line w-full text-lg" required>
+                        <input type="email" id="senderEmail" placeholder="Your Email" class="input-line w-full text-lg" required>
+                    </div>
+                    <input type="text" id="senderSubject" placeholder="Subject" class="input-line w-full text-lg">
+                    <textarea id="senderMessage" placeholder="Tell us about your project..." rows="4" class="input-line w-full text-lg resize-none" required></textarea>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <button type="button" onclick="submitToEmail()" data-cursor="Send" class="hover-target magnetic w-full sm:w-1/2 flex justify-center items-center gap-2 bg-arca-cream text-arca-dark px-6 py-4 rounded-full font-bold uppercase tracking-widest hover:bg-arca-mustard transition-colors">
+                            <i class="ph ph-envelope-simple text-xl"></i> Email
+                        </button>
+                        <button type="button" onclick="submitToWhatsApp()" data-cursor="Chat" class="hover-target magnetic w-full sm:w-1/2 flex justify-center items-center gap-2 bg-[#25D366] text-white px-6 py-4 rounded-full font-bold uppercase tracking-widest hover:bg-[#128C7E] transition-colors">
+                            <i class="ph ph-whatsapp-logo text-xl"></i> WhatsApp
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-arca-dark border-t border-white/5 pt-16 pb-8 px-6 lg:px-12 text-center md:text-left">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
+            <a href="#home" class="hover-target flex items-center gap-3 text-4xl font-black tracking-tighter text-arca-cream">
+                <img src="arca-icon.png" alt="ARCA logo" class="h-8 w-auto">
+                ARCA<span class="text-arca-mustard">™</span>
+            </a>
+
+            <div class="flex flex-wrap justify-center gap-6 text-sm font-bold uppercase tracking-widest text-arca-cream/70">
+                <a href="#home" class="hover-target hover:text-arca-mustard transition-colors">HOME</a>
+                <a href="#services" class="hover-target hover:text-arca-mustard transition-colors">SERVICES</a>
+                <a href="#portfolio" class="hover-target hover:text-arca-mustard transition-colors">PORTFOLIO</a>
+                <a href="#faq" class="hover-target hover:text-arca-mustard transition-colors">FAQ</a>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto dash-divider pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-arca-cream/40">
+            <p>ARCA AGENCY ™ 2025. All Rights Reserved.</p>
+            <div class="flex gap-4 text-lg">
+                <a href="https://instagram.com/aroundarca" target="_blank" class="hover-target hover:text-arca-mustard transition-colors"><i class="ph ph-instagram-logo"></i></a>
+                <a href="https://id.linkedin.com/company/arca-creative-agency" target="_blank" class="hover-target hover:text-arca-mustard transition-colors"><i class="ph ph-linkedin-logo"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Keyframes for initial load animations -->
+    <style>
+        @keyframes slideUp { 0% { transform: translateY(100%); } 100% { transform: translateY(0); } }
+        @keyframes slideDown { 0% { transform: translateY(-100%); } 100% { transform: translateY(0); } }
+        @keyframes fadeUp { 0% { opacity: 0; transform: translateY(30px); } 100% { opacity: 1; transform: translateY(0); } }
+        @keyframes slideInRight { 0% { transform: translateX(100%) translateY(-50%); opacity: 0; } 100% { transform: translateX(0) translateY(-50%); opacity: 1; } }
+        @keyframes loadingBar { 0% { width: 0%; } 100% { width: 100%; } }
+    </style>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
+    <script>
+        // --- Preloader Logic ---
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const preloader = document.getElementById('preloader');
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+                setTimeout(() => { preloader.remove(); }, 800);
+            }, 1500);
+        });
+
+        // --- Custom Cursor Logic (with contextual labels) ---
+        const cursor = document.getElementById('custom-cursor');
+        const hoverTargets = document.querySelectorAll('.hover-target, a, button, summary');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        hoverTargets.forEach(target => {
+            target.addEventListener('mouseenter', () => {
+                const label = target.dataset.cursor || (target.closest('[data-cursor]') ? target.closest('[data-cursor]').dataset.cursor : null);
+                if (label) {
+                    cursor.textContent = label;
+                    cursor.classList.add('labeled');
+                    cursor.classList.remove('hovered');
+                } else {
+                    cursor.classList.add('hovered');
+                }
+            });
+            target.addEventListener('mouseleave', () => {
+                cursor.classList.remove('hovered', 'labeled');
+                cursor.textContent = '';
+            });
+        });
+
+        // --- Magnetic buttons ---
+        if (window.matchMedia('(min-width: 768px)').matches) {
+            document.querySelectorAll('.magnetic').forEach(el => {
+                el.addEventListener('mousemove', (e) => {
+                    const rect = el.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    el.style.transform = `translate(${x * 0.25}px, ${y * 0.35}px)`;
+                });
+                el.addEventListener('mouseleave', () => { el.style.transform = 'translate(0,0)'; });
+            });
+        }
+
+        // Initialize Lenis Smooth Scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            smooth: true
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    lenis.scrollTo(target);
+                }
+            });
+        });
+
+        // Parallax Effect
+        const parallaxElements = document.querySelectorAll('.parallax');
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            parallaxElements.forEach(el => {
+                const speed = el.getAttribute('data-speed') || 0.2;
+                el.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const links = document.querySelectorAll('.mobile-link');
+        const icon = btn.querySelector('i');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                menu.classList.remove('opacity-0', 'pointer-events-none');
+                icon.classList.remove('ph-list');
+                icon.classList.add('ph-x');
+                document.body.style.overflow = 'hidden';
+            } else {
+                menu.classList.add('opacity-0', 'pointer-events-none');
+                icon.classList.remove('ph-x');
+                icon.classList.add('ph-list');
+                document.body.style.overflow = '';
+            }
+        }
+        btn.addEventListener('click', toggleMenu);
+        links.forEach(link => { link.addEventListener('click', () => { if(isMenuOpen) toggleMenu(); }); });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-arca-dark/90', 'backdrop-blur-md', 'py-4', 'shadow-lg');
+                navbar.classList.remove('py-6', 'bg-transparent');
+            } else {
+                navbar.classList.remove('bg-arca-dark/90', 'backdrop-blur-md', 'py-4', 'shadow-lg');
+                navbar.classList.add('py-6', 'bg-transparent');
+            }
+        });
+
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            });
+        }, revealOptions);
+        revealElements.forEach(el => { revealOnScroll.observe(el); });
+
+        // Accordion behavior
+        const details = document.querySelectorAll("details");
+        details.forEach((targetDetail) => {
+            targetDetail.addEventListener("click", () => {
+                details.forEach((detail) => {
+                    if (detail !== targetDetail) { detail.removeAttribute("open"); }
+                });
+            });
+        });
+
+        // Contact Script
+        function getContactData() {
+            return {
+                name: document.getElementById('senderName').value,
+                email: document.getElementById('senderEmail').value,
+                subject: document.getElementById('senderSubject').value,
+                message: document.getElementById('senderMessage').value
+            };
+        }
+
+        function submitToWhatsApp() {
+            const data = getContactData();
+            if(!data.name || !data.message) { alert("Please fill out your Name and Message."); return; }
+            const waNumber = "62895334842374";
+            const waText = `Hello ARCA,%0A%0AMy name is ${data.name} (${data.email}).%0A%0A${data.message}`;
+            window.open(`https://wa.me/${waNumber}?text=${waText}`, '_blank');
+        }
+
+        function submitToEmail() {
+            const data = getContactData();
+            if(!data.name || !data.message) { alert("Please fill out your Name and Message."); return; }
+            const emailDest = "office@aroundarca.id";
+            const emailSubject = encodeURIComponent(data.subject || "Inquiry for ARCA Agency");
+            const emailBody = encodeURIComponent(`Hello ARCA,\n\nMy name is ${data.name} (${data.email}).\n\n${data.message}`);
+            window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${emailDest}&su=${emailSubject}&body=${emailBody}`, '_blank');
+        }
+    </script>
+</body>
+</html>
