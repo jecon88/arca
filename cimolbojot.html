@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cimol Bojot AA | ARCA® Creative Agency</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        arca: {
+                            dark: '#161615',
+                            cream: '#E9E5D9',
+                            olive: '#7A8462',
+                            mustard: '#BFA85A',
+                            brown: '#8B5A2B'
+                        }
+                    },
+                    fontSize: {
+                        'huge': 'clamp(3rem, 10vw, 9rem)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #161615;
+            color: #E9E5D9;
+            overflow-x: hidden;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .float-anim {
+            animation: float 8s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .parallax { will-change: transform; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #161615; }
+        ::-webkit-scrollbar-thumb { background: #7A8462; border-radius: 4px; }
+
+        /* Video highlight card thumbnail */
+        .clip-thumb {
+            position: relative;
+        }
+        .clip-thumb::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 100%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-arca-mustard selection:text-arca-dark">
+
+    <nav class="fixed w-full z-50 top-0 px-6 py-6 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-2.5 text-3xl font-black tracking-tighter text-arca-cream z-50">
+                <img src="arca-icon.png" alt="ARCA logo" class="h-8 w-auto">
+                ARCA<span class="text-arca-mustard">®</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-12 text-sm font-medium uppercase tracking-widest text-arca-cream mix-blend-difference">
+                <a href="index.html#home" class="hover:text-arca-mustard transition-colors">Home</a>
+                <a href="index.html#services" class="hover:text-arca-mustard transition-colors">Services</a>
+                <a href="index.html#portfolio" class="hover:text-arca-mustard transition-colors">Portfolio</a>
+                <a href="index.html#faq" class="hover:text-arca-mustard transition-colors">FAQ</a>
+            </div>
+
+            <!-- Contact Button (Desktop) -->
+            <div class="hidden md:block">
+                <a href="index.html#contact" class="px-6 py-3 bg-arca-cream text-arca-dark rounded-full font-semibold flex items-center gap-2 hover:bg-arca-mustard hover:text-arca-dark transition-all">
+                    <div class="w-2 h-2 rounded-full bg-arca-dark"></div>
+                    Contact
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-arca-cream z-50" id="mobile-menu-btn">
+                <i class="ph ph-list text-3xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div class="fixed inset-0 bg-arca-dark z-40 flex flex-col justify-center items-center opacity-0 pointer-events-none transition-opacity duration-300" id="mobile-menu">
+            <div class="flex flex-col space-y-8 text-center text-2xl uppercase font-bold tracking-widest">
+                <a href="index.html#home" class="mobile-link text-arca-cream hover:text-arca-mustard">Home</a>
+                <a href="index.html#services" class="mobile-link text-arca-cream hover:text-arca-mustard">Services</a>
+                <a href="index.html#portfolio" class="mobile-link text-arca-cream hover:text-arca-mustard">Portfolio</a>
+                <a href="index.html#FAQ" class="mobile-link text-arca-cream hover:text-arca-mustard">FAQ</a>
+                <a href="index.html#contact" class="mobile-link text-arca-mustard mt-8">Contact Us</a>
+                
+            </div>
+        </div>
+    </nav>
+
+    <!-- Project Header with Highlighted Background Image -->
+    <section class="relative pt-44 pb-20 px-6 lg:px-12 overflow-hidden bg-arca-dark">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="cimomol.png" alt="Cimol Bojot Background" class="w-full h-full object-cover object-center">
+            
+            <!-- Gradasi gelap dari kiri ke kanan: Biar teks di kiri terbaca, tapi produk di kanan nge-pop -->
+            <div class="absolute inset-0 bg-gradient-to-r from-[#161615] via-[#161615]/80 to-transparent"></div>
+            
+            <!-- Gradasi gelap dari bawah ke atas: Biar transisi ke section bawahnya mulus -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#161615] via-[#161615]/20 to-transparent"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <a href="index.html#portfolio" class="reveal inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-arca-cream hover:text-arca-mustard transition-colors mb-10 drop-shadow-md">
+                <i class="ph ph-arrow-left"></i> Back to Portfolio
+            </a>
+
+            <div class="reveal delay-100">
+                <span class="text-arca-mustard text-sm font-bold uppercase tracking-widest block mb-4 drop-shadow-md">UGC Production &middot; Campaign Strategy &middot; Viral Marketing</span>
+                <h1 class="text-5xl md:text-huge font-black tracking-tighter leading-[0.95] mb-6 drop-shadow-xl">CIMOL<br/>BOJOT AA</h1>
+                <p class="max-w-xl text-arca-cream text-base md:text-lg leading-relaxed italic font-medium drop-shadow-md">
+                    Launching Cimol Kuah Keju with a campaign that goes beyond product awareness—turning the new menu into a relatable, entertaining, and widely discussed moment.
+                </p>
+            </div>
+
+            <!-- Meta Bar -->
+            <div class="reveal delay-200 grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 pt-10 border-t border-arca-cream/20">
+                <div class="drop-shadow-md">
+                    <span class="text-xs uppercase tracking-widest text-arca-cream/80 block mb-2">Client</span>
+                    <p class="font-semibold text-arca-cream">Cimol Bojot AA</p>
+                </div>
+                <div class="drop-shadow-md">
+                    <span class="text-xs uppercase tracking-widest text-arca-cream/80 block mb-2">Year</span>
+                    <p class="font-semibold text-arca-cream">2025</p>
+                </div>
+                <div class="drop-shadow-md">
+                    <span class="text-xs uppercase tracking-widest text-arca-cream/80 block mb-2">Services</span>
+                    <p class="font-semibold text-arca-cream">UGC Production, Social Media</p>
+                </div>
+                <div class="drop-shadow-md">
+                    <span class="text-xs uppercase tracking-widest text-arca-cream/80 block mb-2">Industry</span>
+                    <p class="font-semibold text-arca-cream">Food & Beverage (F&B)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section class="py-24 bg-[#E2DFD3] text-arca-dark px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16 reveal">
+                <span class="text-arca-olive text-sm font-bold uppercase tracking-widest block mb-4">Our Approach</span>
+                <h2 class="text-4xl md:text-5xl font-bold">Making it crave-worthy</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 border-t border-arca-dark/10 pt-10">
+                <div class="reveal">
+                    <span class="text-5xl font-black text-arca-olive/40 block mb-4">01</span>
+                    <h3 class="text-xl font-bold mb-3">The Hook</h3>
+                    <p class="text-arca-dark/70 text-sm leading-relaxed">We analyzed F&B trends on TikTok and Instagram to find the perfect audio and visual hooks that immediately capture attention within the first 3 seconds.</p>
+                </div>
+                <div class="reveal delay-100">
+                    <span class="text-5xl font-black text-arca-olive/40 block mb-4">02</span>
+                    <h3 class="text-xl font-bold mb-3">Creator Sourcing</h3>
+                    <p class="text-arca-dark/70 text-sm leading-relaxed">Selected a diverse group of relatable local creators who genuinely matched the brand's target demographic, ensuring the reviews felt 100% authentic.</p>
+                </div>
+                <div class="reveal delay-200">
+                    <span class="text-5xl font-black text-arca-olive/40 block mb-4">03</span>
+                    <h3 class="text-xl font-bold mb-3">Amplification</h3>
+                    <p class="text-arca-dark/70 text-sm leading-relaxed">Rolled out the UGC systematically across platforms, sparking comments, shares, and tagging that organically boosted the campaign's reach.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campaign Result Overview -->
+    <section class="py-24 bg-arca-dark px-6 lg:px-12 relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-arca-mustard/10 rounded-full filter blur-[130px] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto relative z-10 text-center">
+            <span class="reveal text-arca-mustard text-sm font-bold uppercase tracking-widest block mb-4">Campaign Result Overview</span>
+            <div class="reveal delay-100 inline-flex flex-wrap justify-center items-center gap-x-3 gap-y-1 border border-arca-cream/20 rounded-full px-5 py-2 text-xs font-bold uppercase tracking-widest text-arca-cream/70 mb-10">
+                <span>24 Dec 2025 &ndash; 22 Jan 2026 (1 Month)</span>
+                <span class="text-arca-cream/30">&middot;</span>
+                <span>Data cutoff 22 Jan 2026</span>
+            </div>
+            <h2 class="reveal delay-200 text-5xl md:text-huge font-black tracking-tighter leading-none mb-4">40,537,195</h2>
+            <p class="reveal delay-200 text-lg md:text-2xl font-medium text-arca-cream/70 mb-3">Total Views</p>
+            <p class="reveal delay-300 text-xs md:text-sm text-arca-olive font-bold uppercase tracking-widest mb-16">KPI Target 17,000,000 Views (TikTok &amp; Instagram Post) &mdash; Achieved 2.4x</p>
+
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-5 text-left">
+                <div class="reveal bg-white/5 border border-white/10 rounded-2xl p-6">
+                    <span class="text-xs uppercase tracking-widest text-arca-cream/50 block mb-3">Total Content</span>
+                    <p class="text-2xl font-black text-arca-mustard leading-tight">50 <span class="text-xs font-semibold text-arca-cream/50 uppercase tracking-widest">TikTok</span></p>
+                    <p class="text-2xl font-black text-arca-mustard leading-tight mt-1">34 <span class="text-xs font-semibold text-arca-cream/50 uppercase tracking-widest">Instagram</span></p>
+                </div>
+                <div class="reveal delay-100 bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col justify-center">
+                    <span class="text-xs uppercase tracking-widest text-arca-cream/50 block mb-3">Likes</span>
+                    <p class="text-3xl font-black text-arca-cream">1,219,615</p>
+                </div>
+                <div class="reveal delay-100 bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col justify-center">
+                    <span class="text-xs uppercase tracking-widest text-arca-cream/50 block mb-3">Comments</span>
+                    <p class="text-3xl font-black text-arca-cream">14,185</p>
+                </div>
+                <div class="reveal delay-200 bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col justify-center">
+                    <span class="text-xs uppercase tracking-widest text-arca-cream/50 block mb-3">Share</span>
+                    <p class="text-3xl font-black text-arca-cream">37,490</p>
+                </div>
+                <div class="reveal delay-200 bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col justify-center">
+                    <span class="text-xs uppercase tracking-widest text-arca-cream/50 block mb-3">Engagement Rate</span>
+                    <p class="text-3xl font-black text-arca-mustard">3.14%</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Performing Content -->
+    <section id="highlights" class="py-24 bg-[#E2DFD3] text-arca-dark px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="reveal mb-16 max-w-2xl">
+                <span class="text-arca-olive text-sm font-bold uppercase tracking-widest block mb-4">Top Performing Content</span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Video-video yang paling banyak dilihat</h2>
+                <p class="text-arca-dark/70">Klik salah satu kartu untuk langsung nonton video aslinya di TikTok atau Instagram.</p>
+            </div>
+
+            <!-- TikTok -->
+            <div class="mb-20">
+                <div class="reveal flex items-center gap-3 mb-8">
+                    <i class="ph-fill ph-tiktok-logo text-2xl text-arca-dark"></i>
+                    <h3 class="text-lg font-bold uppercase tracking-widest">Top 4 TikTok</h3>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-6">
+
+                    <!-- TikTok 1 -->
+                    <a href="https://vt.tiktok.com/ZSah4rXqT/" target="_blank" rel="noopener noreferrer" class="reveal group block">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold truncate">@ibuendog</span>
+                            <span class="text-[9px] font-bold uppercase tracking-widest text-arca-olive group-hover:underline shrink-0 ml-1">Link Video</span>
+                        </div>
+                        <div class="clip-thumb relative overflow-hidden rounded-2xl aspect-[3/4] bg-arca-dark">
+                            <img src="1tiktok.png" alt="@ibuendog TikTok video - Dummy Cimol" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 flex items-center justify-center z-10">
+                                <i class="ph-fill ph-play-circle text-4xl text-white/90 group-hover:scale-110 transition-transform duration-300"></i>
+                            </div>
+                            <span class="absolute top-3 left-3 z-10 text-[9px] font-bold uppercase tracking-widest bg-black/50 text-arca-cream px-2 py-1 rounded-full">TikTok</span>
+                            <span class="absolute bottom-3 left-3 z-10 flex items-center gap-1 text-xs font-bold text-white">
+                                <i class="ph-fill ph-play text-[10px]"></i> 8.8M
+                            </span>
+                        </div>
+                        <div class="mt-3 grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] text-arca-dark/70">
+                            <span class="flex items-center gap-1"><i class="ph-fill ph-heart text-arca-brown"></i> 352,800</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-chat-circle"></i> 5,925</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-bookmark-simple"></i> 10,300</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-share-fat"></i> 100,100</span>
+                        </div>
+                        <span class="inline-block mt-3 text-[9px] font-bold uppercase tracking-widest bg-arca-mustard text-arca-dark px-3 py-1 rounded-full">Dummy Cimol</span>
+                    </a>
+
+                    <!-- TikTok 2 -->
+                    <a href="https://vt.tiktok.com/ZSahV1ym9/" target="_blank" rel="noopener noreferrer" class="reveal delay-100 group block">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold truncate">@mabelle.aluna</span>
+                            <span class="text-[9px] font-bold uppercase tracking-widest text-arca-olive group-hover:underline shrink-0 ml-1">Link Video</span>
+                        </div>
+                        <div class="clip-thumb relative overflow-hidden rounded-2xl aspect-[3/4] bg-arca-dark">
+                            <img src="2tiktok.png" alt="@mabelle.aluna TikTok video - School Story" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 flex items-center justify-center z-10">
+                                <i class="ph-fill ph-play-circle text-4xl text-white/90 group-hover:scale-110 transition-transform duration-300"></i>
+                            </div>
+                            <span class="absolute top-3 left-3 z-10 text-[9px] font-bold uppercase tracking-widest bg-black/50 text-arca-cream px-2 py-1 rounded-full">TikTok</span>
+                            <span class="absolute bottom-3 left-3 z-10 flex items-center gap-1 text-xs font-bold text-white">
+                                <i class="ph-fill ph-play text-[10px]"></i> 4.1M
+                            </span>
+                        </div>
+                        <div class="mt-3 grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] text-arca-dark/70">
+                            <span class="flex items-center gap-1"><i class="ph-fill ph-heart text-arca-brown"></i> 112,600</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-chat-circle"></i> 1,491</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-bookmark-simple"></i> 2,787</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-share-fat"></i> 4,655</span>
+                        </div>
+                        <span class="inline-block mt-3 text-[9px] font-bold uppercase tracking-widest bg-arca-mustard text-arca-dark px-3 py-1 rounded-full">School Story</span>
+                    </a>
+
+                    <!-- TikTok 3 -->
+                    <a href="https://www.tiktok.com/@/video/7590637990305615125" target="_blank" rel="noopener noreferrer" class="reveal group block">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold truncate">@mabelle.aluna</span>
+                            <span class="text-[9px] font-bold uppercase tracking-widest text-arca-olive group-hover:underline shrink-0 ml-1">Link Video</span>
+                        </div>
+                        <div class="clip-thumb relative overflow-hidden rounded-2xl aspect-[3/4] bg-arca-dark">
+                            <img src="3tiktok.png" alt="@mabelle.aluna TikTok video - School Story" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 flex items-center justify-center z-10">
+                                <i class="ph-fill ph-play-circle text-4xl text-white/90 group-hover:scale-110 transition-transform duration-300"></i>
+                            </div>
+                            <span class="absolute top-3 left-3 z-10 text-[9px] font-bold uppercase tracking-widest bg-black/50 text-arca-cream px-2 py-1 rounded-full">TikTok</span>
+                            <span class="absolute bottom-3 left-3 z-10 flex items-center gap-1 text-xs font-bold text-white">
+                                <i class="ph-fill ph-play text-[10px]"></i> 1.7M
+                            </span>
+                        </div>
+                        <div class="mt-3 grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] text-arca-dark/70">
+                            <span class="flex items-center gap-1"><i class="ph-fill ph-heart text-arca-brown"></i> 127,300</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-chat-circle"></i> 1,193</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-bookmark-simple"></i> 2,002</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-share-fat"></i> 5,142</span>
+                        </div>
+                        <span class="inline-block mt-3 text-[9px] font-bold uppercase tracking-widest bg-arca-mustard text-arca-dark px-3 py-1 rounded-full">School Story</span>
+                    </a>
+
+                    <!-- TikTok 4 -->
+                    <a href="https://www.tiktok.com/@/video/7594034934386330901" target="_blank" rel="noopener noreferrer" class="reveal delay-100 group block">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold truncate">@punkkasepnaa</span>
+                            <span class="text-[9px] font-bold uppercase tracking-widest text-arca-olive group-hover:underline shrink-0 ml-1">Link Video</span>
+                        </div>
+                        <div class="clip-thumb relative overflow-hidden rounded-2xl aspect-[3/4] bg-arca-dark">
+                            <img src="4tiktok.png" alt="@mabelle.aluna TikTok video - School Story" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 flex items-center justify-center z-10">
+                                <i class="ph-fill ph-play-circle text-4xl text-white/90 group-hover:scale-110 transition-transform duration-300"></i>
+                            </div>
+                            <span class="absolute top-3 left-3 z-10 text-[9px] font-bold uppercase tracking-widest bg-black/50 text-arca-cream px-2 py-1 rounded-full">TikTok</span>
+                            <span class="absolute bottom-3 left-3 z-10 flex items-center gap-1 text-xs font-bold text-white">
+                                <i class="ph-fill ph-play text-[10px]"></i> 1.1M
+                            </span>
+                        </div>
+                        <div class="mt-3 grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] text-arca-dark/70">
+                            <span class="flex items-center gap-1"><i class="ph-fill ph-heart text-arca-brown"></i> 33,400</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-chat-circle"></i> 400</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-bookmark-simple"></i> 680</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-share-fat"></i> 1,152</span>
+                        </div>
+                        <span class="inline-block mt-3 text-[9px] font-bold uppercase tracking-widest bg-arca-mustard text-arca-dark px-3 py-1 rounded-full">Comfort in every bite</span>
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Instagram Reels -->
+            <div>
+                <div class="reveal flex items-center gap-3 mb-8">
+                    <i class="ph-fill ph-instagram-logo text-2xl text-arca-dark"></i>
+                    <h3 class="text-lg font-bold uppercase tracking-widest">Top 4 Instagram Reels</h3>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-6">
+
+                    <!-- IG 1 -->
+                    <a href="https://www.instagram.com/reel/DSprNFzE2nJ/" target="_blank" rel="noopener noreferrer" class="reveal group block">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold truncate">@ipajuna</span>
+                            <span class="text-[9px] font-bold uppercase tracking-widest text-arca-olive group-hover:underline shrink-0 ml-1">Link Video</span>
+                        </div>
+                        <div class="clip-thumb relative overflow-hidden rounded-2xl aspect-[3/4] bg-arca-dark">
+                            <img src="1tiktok.png" alt="@ipajuna Instagram Reels - Dummy Cimol" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 flex items-center justify-center z-10">
+                                <i class="ph-fill ph-play-circle text-4xl text-white/90 group-hover:scale-110 transition-transform duration-300"></i>
+                            </div>
+                            <span class="absolute top-3 left-3 z-10 text-[9px] font-bold uppercase tracking-widest bg-black/50 text-arca-cream px-2 py-1 rounded-full">Reels</span>
+                            <span class="absolute bottom-3 left-3 z-10 flex items-center gap-1 text-xs font-bold text-white">
+                                <i class="ph ph-eye text-[10px]"></i> 11.7M
+                            </span>
+                        </div>
+                        <div class="mt-3 grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] text-arca-dark/70">
+                            <span class="flex items-center gap-1"><i class="ph-fill ph-heart text-arca-brown"></i> 382,500</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-chat-circle"></i> 1,423</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-repeat"></i> 15,300</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-paper-plane-tilt"></i> 59,000</span>
+                        </div>
+                        <span class="inline-block mt-3 text-[9px] font-bold uppercase tracking-widest bg-arca-mustard text-arca-dark px-3 py-1 rounded-full">Dummy Cimol</span>
+                    </a>
+
+                    <!-- IG 2 -->
+                    <a href="https://www.instagram.com/reel/DTFiDdFExaN/" target="_blank" rel="noopener noreferrer" class="reveal delay-100 group block">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold truncate">@mabelle.aluna</span>
+                            <span class="text-[9px] font-bold uppercase tracking-widest text-arca-olive group-hover:underline shrink-0 ml-1">Link Video</span>
+                        </div>
+                        <div class="clip-thumb relative overflow-hidden rounded-2xl aspect-[3/4] bg-arca-dark">
+                            <img src="reels2.png" alt="@mabelle.aluna Instagram Reels - Product Focus" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 flex items-center justify-center z-10">
+                                <i class="ph-fill ph-play-circle text-4xl text-white/90 group-hover:scale-110 transition-transform duration-300"></i>
+                            </div>
+                            <span class="absolute top-3 left-3 z-10 text-[9px] font-bold uppercase tracking-widest bg-black/50 text-arca-cream px-2 py-1 rounded-full">Reels</span>
+                            <span class="absolute bottom-3 left-3 z-10 flex items-center gap-1 text-xs font-bold text-white">
+                                <i class="ph ph-eye text-[10px]"></i> 4.7M
+                            </span>
+                        </div>
+                        <div class="mt-3 grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] text-arca-dark/70">
+                            <span class="flex items-center gap-1"><i class="ph-fill ph-heart text-arca-brown"></i> 96,700</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-chat-circle"></i> 1,460</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-repeat"></i> 1,727</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-paper-plane-tilt"></i> 6,144</span>
+                        </div>
+                        <span class="inline-block mt-3 text-[9px] font-bold uppercase tracking-widest bg-arca-mustard text-arca-dark px-3 py-1 rounded-full">Product Focus</span>
+                    </a>
+
+                    <!-- IG 3 -->
+                    <a href="https://www.instagram.com/reel/DTXjlIxj2xz/" target="_blank" rel="noopener noreferrer" class="reveal group block">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold truncate">@punkkasepna</span>
+                            <span class="text-[9px] font-bold uppercase tracking-widest text-arca-olive group-hover:underline shrink-0 ml-1">Link Video</span>
+                        </div>
+                        <div class="clip-thumb relative overflow-hidden rounded-2xl aspect-[3/4] bg-arca-dark">
+                            <img src="reels3.png" alt="@punkkasepna Instagram Reels - Comfort In Every Bite" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 flex items-center justify-center z-10">
+                                <i class="ph-fill ph-play-circle text-4xl text-white/90 group-hover:scale-110 transition-transform duration-300"></i>
+                            </div>
+                            <span class="absolute top-3 left-3 z-10 text-[9px] font-bold uppercase tracking-widest bg-black/50 text-arca-cream px-2 py-1 rounded-full">Reels</span>
+                            <span class="absolute bottom-3 left-3 z-10 flex items-center gap-1 text-xs font-bold text-white">
+                                <i class="ph ph-eye text-[10px]"></i> 6.2M
+                            </span>
+                        </div>
+                        <div class="mt-3 grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] text-arca-dark/70">
+                            <span class="flex items-center gap-1"><i class="ph-fill ph-heart text-arca-brown"></i> 278,000</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-chat-circle"></i> 1,828</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-repeat"></i> 6,126</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-paper-plane-tilt"></i> 2,449</span>
+                        </div>
+                        <span class="inline-block mt-3 text-[9px] font-bold uppercase tracking-widest bg-arca-mustard text-arca-dark px-3 py-1 rounded-full">Comfort In Every Bite</span>
+                    </a>
+
+                    <!-- IG 4 -->
+                    <a href="https://www.instagram.com/reel/DTUoxgvE4Gn/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="reveal delay-100 group block">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold truncate">@mabelle.aluna</span>
+                            <span class="text-[9px] font-bold uppercase tracking-widest text-arca-olive group-hover:underline shrink-0 ml-1">Link Video</span>
+                        </div>
+                        <div class="clip-thumb relative overflow-hidden rounded-2xl aspect-[3/4] bg-arca-dark">
+                            <img src="reels4.png" alt="@mabelle.aluna Instagram Reels - School Story" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 flex items-center justify-center z-10">
+                                <i class="ph-fill ph-play-circle text-4xl text-white/90 group-hover:scale-110 transition-transform duration-300"></i>
+                            </div>
+                            <span class="absolute top-3 left-3 z-10 text-[9px] font-bold uppercase tracking-widest bg-black/50 text-arca-cream px-2 py-1 rounded-full">Reels</span>
+                            <span class="absolute bottom-3 left-3 z-10 flex items-center gap-1 text-xs font-bold text-white">
+                                <i class="ph ph-eye text-[10px]"></i> 2.4M
+                            </span>
+                        </div>
+                        <div class="mt-3 grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] text-arca-dark/70">
+                            <span class="flex items-center gap-1"><i class="ph-fill ph-heart text-arca-brown"></i> 35,700</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-chat-circle"></i> 548</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-repeat"></i> 822</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-paper-plane-tilt"></i> 716</span>
+                        </div>
+                        <span class="inline-block mt-3 text-[9px] font-bold uppercase tracking-widest bg-arca-mustard text-arca-dark px-3 py-1 rounded-full">School Story</span>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results -->
+    <section class="py-24 bg-arca-cream text-arca-dark px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="reveal mb-16">
+                <span class="text-arca-olive text-sm font-bold uppercase tracking-widest block mb-4">Results</span>
+                <h2 class="text-4xl md:text-5xl font-bold">The impact</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 border-t border-arca-dark/10 pt-10">
+                <div class="reveal">
+                    <p class="text-5xl md:text-6xl font-black text-arca-olive mb-3">40.5M+</p>
+                    <p class="text-arca-dark/70 text-sm">Total organic views across TikTok and Instagram in the first month — 2.4x above the 17M KPI target.</p>
+                </div>
+                <div class="reveal delay-100">
+                    <p class="text-5xl md:text-6xl font-black text-arca-brown mb-3">1.21M+</p>
+                    <p class="text-arca-dark/70 text-sm">Total likes collected across 84 pieces of UGC content, TikTok and Instagram combined.</p>
+                </div>
+                <div class="reveal delay-200">
+                    <p class="text-5xl md:text-6xl font-black text-arca-mustard mb-3">3.14%</p>
+                    <p class="text-arca-dark/70 text-sm">Average engagement rate — well above typical F&B UGC campaign benchmarks.</p>
+                </div>
+            </div>
+
+            <!-- Quote -->
+            <div class="reveal mt-20 border-t border-arca-dark/10 pt-12 max-w-3xl">
+                <p class="text-2xl md:text-3xl font-medium italic leading-snug mb-6">"ARCA didn't just make a promotional video; they created a movement around our new menu. The foot traffic we received was unprecedented."</p>
+                <p class="text-sm font-bold uppercase tracking-widest text-arca-dark/50">Marketing Team, Cimol Bojot AA</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Next Project / CTA -->
+    <section class="py-24 bg-arca-dark text-arca-cream px-6 lg:px-12 relative overflow-hidden">
+        <div class="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-arca-olive/10 rounded-full filter blur-[120px] pointer-events-none parallax float-anim" data-speed="0.15"></div>
+        <div class="max-w-7xl mx-auto relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-10 reveal">
+            <div>
+                <span class="text-arca-mustard text-sm font-bold uppercase tracking-widest block mb-4">Want similar results?</span>
+                <h2 class="text-4xl md:text-6xl font-black tracking-tighter">Let's make yours<br/>the next case study</h2>
+            </div>
+            <a href="index.html#contact" class="shrink-0 inline-flex items-center gap-3 px-8 py-4 bg-arca-cream text-arca-dark rounded-full font-bold uppercase tracking-widest hover:bg-arca-mustard transition-all">
+                Start a project <i class="ph ph-arrow-up-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-arca-dark border-t border-white/10 pt-16 pb-8 px-6 lg:px-12 text-center md:text-left">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
+            <a href="#home" class="flex items-center gap-3 text-4xl font-black tracking-tighter text-arca-cream">
+                <img src="arca-icon.png" alt="ARCA logo" class="h-8 w-auto">
+                ARCA<span class="text-arca-mustard">®</span>
+            </a>
+            
+            <div class="flex flex-wrap justify-center gap-6 text-sm font-bold uppercase tracking-widest text-arca-cream/70">
+                <a href="index.html#home" class="hover:text-arca-mustard transition-colors">HOME</a>
+                <a href="index.html#services" class="hover:text-arca-mustard transition-colors">SERVICES</a>
+                <a href="index.html#portfolio" class="hover:text-arca-mustard transition-colors">PORTFOLIO</a>
+                <a href="index.html#faq" class="hover:text-arca-mustard transition-colors">FAQ</a>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-arca-cream/40">
+            <p>ARCA AGENCY ® 2025. All Rights Reserved.</p>
+            <div class="flex gap-4 text-lg">
+                <a href="https://instagram.com/aroundarca" target="_blank" class="hover:text-arca-mustard transition-colors"><i class="ph ph-instagram-logo"></i></a>
+                <a href="https://id.linkedin.com/company/arca-creative-agency" target="_blank" class="hover:text-arca-mustard transition-colors"><i class="ph ph-linkedin-logo"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script>
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            smooth: true
+        });
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if(targetId === '#' || targetId.includes('.html')) return; 
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    lenis.scrollTo(target);
+                }
+            });
+        });
+
+        const parallaxElements = document.querySelectorAll('.parallax');
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            parallaxElements.forEach(el => {
+                const speed = el.getAttribute('data-speed') || 0.2;
+                el.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const links = document.querySelectorAll('.mobile-link');
+        const icon = btn.querySelector('i');
+        let isMenuOpen = false;
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                menu.classList.remove('opacity-0', 'pointer-events-none');
+                icon.classList.remove('ph-list');
+                icon.classList.add('ph-x');
+                document.body.style.overflow = 'hidden';
+            } else {
+                menu.classList.add('opacity-0', 'pointer-events-none');
+                icon.classList.remove('ph-x');
+                icon.classList.add('ph-list');
+                document.body.style.overflow = '';
+            }
+        }
+        btn.addEventListener('click', toggleMenu);
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                if(isMenuOpen) toggleMenu();
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                navbar.classList.add('bg-arca-dark/90', 'backdrop-blur-md', 'py-4', 'shadow-lg');
+                navbar.classList.remove('py-6');
+            } else {
+                navbar.classList.remove('bg-arca-dark/90', 'backdrop-blur-md', 'py-4', 'shadow-lg');
+                navbar.classList.add('py-6');
+            }
+        });
+
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            });
+        }, revealOptions);
+        revealElements.forEach(el => revealOnScroll.observe(el));
+    </script>
+</body>
+</html>
